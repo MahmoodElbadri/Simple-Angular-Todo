@@ -1,0 +1,30 @@
+<div class="container">
+  <h1 class="text-center">Todo List</h1>
+  <br>
+  <table class="table">
+    <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Todo</th>
+      <th scope="col">Created At</th>
+      <th scope="col">Done At</th>
+      <th scope="col">Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let todo of todos let i = index">
+      <td>{{i + 1}}</td>
+      <td>{{todo.text}}</td>
+      <td>{{todo.createdAt.toLocaleDateString()}}</td>
+      <td>{{todo.isDone ? todo.doneAt?.toLocaleDateString() : 'Not Yet Dude'}}</td>
+      <td>
+        <button (click)="toggleTodo(todo.id)" *ngIf="!todo.isDone" class="btn btn-primary">Done</button>
+        <button (click)="toggleTodo(todo.id)" *ngIf="todo.isDone" class="btn btn-primary">Not Done</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+  <div class="col-12 p-5">
+    <button  class="btn btn-primary col-12">Add Todo</button>
+  </div>
+</div>
